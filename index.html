@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Placement Predictor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #270f12, #203a43, #2c5364);
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: #2ee6c9;
+        }
+
+        p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            margin: auto;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        input {
+            width: 100%;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #59e1cd, #ed8d8d);
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Placement <span>Predictor</span></h1>
+
+    <p>Enter student details to predict placement result.</p>
+
+    <div class="card">
+
+        <label>CGPA</label>
+        <input type="number" id="cgpa" placeholder="e.g. 8.5">
+
+        <label>Internships</label>
+        <input type="number" id="internships" placeholder="e.g. 2">
+
+        <label>Projects</label>
+        <input type="number" id="projects" placeholder="e.g. 5">
+
+        <label>Aptitude Score</label>
+        <input type="number" id="aptitude" placeholder="e.g. 85">
+
+        <label>Communication Skills</label>
+        <input type="number" id="communication" placeholder="e.g. 80">
+
+        <label>Backlogs</label>
+        <input type="number" id="backlogs" placeholder="e.g. 0">
+
+        <label>Attendance</label>
+        <input type="number" id="attendance" placeholder="e.g. 90">
+
+        <label>Certification (0 or 1)</label>
+        <input type="number" id="certification" placeholder="e.g. 1">
+
+        <label>Placement Training (0 or 1)</label>
+        <input type="number" id="training" placeholder="e.g. 1">
+
+        <label>SSC Percentage</label>
+        <input type="number" id="ssc" placeholder="e.g. 88">
+
+        <label>HSC Percentage</label>
+        <input type="number" id="hsc" placeholder="e.g. 90">
+
+        <button onclick="predictPlacement()">
+            Predict Placement
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function predictPlacement() {
+
+    let resultBox = document.getElementById("result");
+
+    resultBox.innerText = "Predicting...";
+
+    fetch("/predict", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+            CGPA: document.getElementById("cgpa").value,
+            Internships: document.getElementById("internships").value,
+            Projects: document.getElementById("projects").value,
+            AptitudeScore: document.getElementById("aptitude").value,
+            CommunicationSkills: document.getElementById("communication").value,
+            Backlogs: document.getElementById("backlogs").value,
+            Attendance: document.getElementById("attendance").value,
+            Certification: document.getElementById("certification").value,
+            PlacementTraining: document.getElementById("training").value,
+            SSC_Percentage: document.getElementById("ssc").value,
+            HSC_Percentage: document.getElementById("hsc").value
+
+        })
+
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        resultBox.innerText =
+            "Prediction Result : " + data.prediction;
+
+    })
+
+    .catch(() => {
+
+        resultBox.innerText = "Server Error";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
